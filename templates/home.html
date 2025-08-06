@@ -1,0 +1,621 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<main class="w-full max-w-7xl mx-auto px-4 py-8" aria-label="Main content">
+    <!-- Hero Section -->
+    <header class="text-center my-24 md:my-32" aria-label="Hero">
+        <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 animate-fade-in-up" aria-label="Main headline" data-key="hero_headline">
+            Engineering Your Digital World
+        </h1>
+        <p class="text-lg text-slate-400 max-w-3xl mx-auto mb-10 animate-fade-in-up" data-key="hero_description">
+            From robust networking and impenetrable security to immersive home entertainment, we provide bespoke technology solutions that power your life and business.
+        </p>
+        <nav aria-label="Call to action">
+            <a href="#contact" class="shine-button bg-white text-black font-bold py-4 px-10 rounded-full hover:bg-slate-200 transition-all duration-300 transform hover:scale-105" aria-label="Get a Free Quote" data-key="get_free_quote">
+                Get a Free Quote
+            </a>
+        </nav>
+    </header>
+
+    <!-- Services Section -->
+    <section id="services" class="my-24 md:my-32" aria-label="Our Core Services">
+        <h2 class="text-4xl font-bold text-white text-center mb-16 animate-fade-in-up" style="animation-delay: 0.8s;" data-key="our_core_services">Our Core Services</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="group bg-transparent text-center animate-fade-in-up" style="animation-delay: 1.0s;">
+                <div class="mx-auto h-24 w-24 rounded-full flex items-center justify-center mb-6 transition-all duration-300 bg-black/15 border border-gray-800 group-hover:bg-black/35 group-hover:shadow-[0_0_20px_rgba(209,101,99,0.3)] transform-gpu hover:rotate-y-6 hover:rotate-x-3">
+                    <svg class="w-10 h-10 text-slate-400 transition-colors duration-300 group-hover:text-white" style="color: #d16563;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.045A7.5 7.5 0 101.5 9.75a7.5 7.5 0 006.788 5.295M14.25 8.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 15a.75.75 0 110-1.5.75.75 0 010 1.5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 12a9.75 9.75 0 11-19.5 0 9.75 9.75 0 0119.5 0z" /></svg>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2" data-key="networking_title">Networking</h3>
+                <p class="text-slate-400 text-sm" data-key="networking_description">High-speed, reliable network infrastructure.</p>
+            </div>
+            <div class="group bg-transparent text-center animate-fade-in-up" style="animation-delay: 1.2s;">
+                <div class="mx-auto h-24 w-24 rounded-full flex items-center justify-center mb-6 transition-all duration-300 bg-black/15 border border-gray-800 group-hover:bg-black/35 group-hover:shadow-[0_0_20px_rgba(209,101,99,0.3)] transform-gpu hover:rotate-y-6 hover:rotate-x-3">
+                    <svg class="w-10 h-10 text-slate-400 transition-colors duration-300 group-hover:text-white" style="color: #d16563;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.286zm0 13.036h.008v.008h-.008v-.008z" /></svg>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2" data-key="cyber_security_title">Cyber Security</h3>
+                <p class="text-slate-400 text-sm" data-key="cyber_security_description">Protecting your digital assets with cutting-edge protocols.</p>
+            </div>
+            <div class="group bg-transparent text-center animate-fade-in-up" style="animation-delay: 1.4s;">
+                <div class="mx-auto h-24 w-24 rounded-full flex items-center justify-center mb-6 transition-all duration-300 bg-black/15 border border-gray-800 group-hover:bg-black/35 group-hover:shadow-[0_0_20px_rgba(209,101,99,0.3)] transform-gpu hover:rotate-y-6 hover:rotate-x-3">
+                    <svg class="w-10 h-10 text-slate-400 transition-colors duration-300 group-hover:text-white" style="color: #d16563;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-1.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25A2.25 2.25 0 015.25 3h13.5A2.25 2.25 0 0121 5.25z" /></svg>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2" data-key="home_cinema_title">Home Cinema</h3>
+                <p class="text-slate-400 text-sm" data-key="home_cinema_description">Bespoke audio-visual solutions for cinematic experiences.</p>
+            </div>
+            <a href="{% url 'annual_maintenance' %}" class="group bg-transparent text-center animate-fade-in-up block hover:scale-105 transition-transform duration-300" style="animation-delay: 1.6s;">
+                <div class="mx-auto h-24 w-24 rounded-full flex items-center justify-center mb-6 transition-all duration-300 bg-black/15 border border-gray-800 group-hover:bg-black/35 group-hover:shadow-[0_0_20px_rgba(209,101,99,0.3)] transform-gpu hover:rotate-y-6 hover:rotate-x-3">
+                    <svg class="w-10 h-10 text-slate-400 transition-colors duration-300 group-hover:text-white" style="color: #d16563;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z" /></svg>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2" data-key="annual_maintenance_title">Annual Maintenance</h3>
+                <p class="text-slate-400 text-sm" data-key="annual_maintenance_description">Comprehensive yearly service packages to keep your systems running perfectly.</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- Companies We Work With Section -->
+    <section class="my-24 md:my-32" aria-label="Companies We Work With">
+        <h2 class="text-4xl font-bold text-white text-center mb-4 animate-fade-in-up" style="animation-delay: 0.8s;" data-key="companies_we_work_with">Companies We Work With</h2>
+        <p class="text-lg text-slate-400 text-center max-w-2xl mx-auto mb-16 animate-fade-in-up" style="animation-delay: 1.0s;" data-key="companies_description">
+            Trusted by leading organizations and businesses across various industries
+        </p>
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-6 items-center max-w-6xl mx-auto">
+            <div class="flex justify-center items-center p-8 bg-black/15 border border-gray-800 rounded-xl hover:bg-black/25 hover:border-gray-600 hover:shadow-[0_0_20px_rgba(209,101,99,0.3)] transition-all duration-300 animate-fade-in-up min-h-[120px]">
+                <img src="{% static 'images/cisco-logo.png' %}" alt="Cisco" class="max-h-10 max-w-full object-contain opacity-70 hover:opacity-100 transition-opacity" loading="lazy">
+            </div>
+            <div class="flex justify-center items-center p-8 bg-black/15 border border-gray-800 rounded-xl hover:bg-black/25 hover:border-gray-600 hover:shadow-[0_0_20px_rgba(209,101,99,0.3)] transition-all duration-300 animate-fade-in-up min-h-[120px]" style="animation-delay: 0.2s;">
+                <img src="{% static 'images/control4-logo.png' %}" alt="Control4" class="max-h-10 max-w-full object-contain opacity-70 hover:opacity-100 transition-opacity" loading="lazy">
+            </div>
+            <div class="flex justify-center items-center p-8 bg-black/15 border border-gray-800 rounded-xl hover:bg-black/25 hover:border-gray-600 hover:shadow-[0_0_20px_rgba(209,101,99,0.3)] transition-all duration-300 animate-fade-in-up min-h-[120px]" style="animation-delay: 0.4s;">
+                <img src="{% static 'images/knx-logo.svg' %}" alt="KNX" class="max-h-10 max-w-full object-contain opacity-70 hover:opacity-100 transition-opacity" loading="lazy">
+            </div>
+            <div class="flex justify-center items-center p-8 bg-black/15 border border-gray-800 rounded-xl hover:bg-black/25 hover:border-gray-600 hover:shadow-[0_0_20px_rgba(209,101,99,0.3)] transition-all duration-300 animate-fade-in-up min-h-[120px]" style="animation-delay: 0.6s;">
+                <img src="{% static 'images/ubiquiti-logo.png' %}" alt="Ubiquiti" class="max-h-10 max-w-full object-contain opacity-70 hover:opacity-100 transition-opacity" loading="lazy">
+            </div>
+            <div class="flex justify-center items-center p-8 bg-black/15 border border-gray-800 rounded-xl hover:bg-black/25 hover:border-gray-600 hover:shadow-[0_0_20px_rgba(209,101,99,0.3)] transition-all duration-300 animate-fade-in-up min-h-[120px] md:col-span-1 col-span-2 md:mx-0 mx-auto max-w-[200px]" style="animation-delay: 0.8s;">
+                <img src="{% static 'images/hikvision-logo.png' %}" alt="Hikvision" class="max-h-10 max-w-full object-contain opacity-70 hover:opacity-100 transition-opacity" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="my-24 md:my-32" aria-label="Our Track Record">
+        <div class="bg-black/15 border border-gray-800 rounded-2xl p-12 backdrop-blur-sm">
+            <h2 class="text-4xl font-bold text-white text-center mb-16 animate-fade-in-up" style="animation-delay: 0.8s;" data-key="our_track_record">Our Track Record</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="animate-fade-in-up" style="animation-delay: 1.0s;">
+                    <div class="text-4xl font-bold text-white mb-2" style="color: #d16563;" data-key="years_experience_value">15+</div>
+                    <p class="text-slate-400" data-key="years_experience_label">Years Experience</p>
+                </div>
+                <div class="animate-fade-in-up" style="animation-delay: 1.2s;">
+                    <div class="text-4xl font-bold text-white mb-2" style="color: #d16563;" data-key="projects_completed_value">500+</div>
+                    <p class="text-slate-400" data-key="projects_completed_label">Projects Completed</p>
+                </div>
+                <div class="animate-fade-in-up" style="animation-delay: 1.4s;">
+                    <div class="text-4xl font-bold text-white mb-2" style="color: #d16563;" data-key="client_satisfaction_value">98%</div>
+                    <p class="text-slate-400" data-key="client_satisfaction_label">Client Satisfaction</p>
+                </div>
+                <div class="animate-fade-in-up" style="animation-delay: 1.6s;">
+                    <div class="text-4xl font-bold text-white mb-2" style="color: #d16563;" data-key="support_available_value">24/7</div>
+                    <p class="text-slate-400" data-key="support_available_label">Support Available</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="my-24 md:my-32" aria-label="Testimonials">
+        <h2 class="text-4xl font-bold text-white text-center mb-4 animate-fade-in-up" style="animation-delay: 0.8s;" data-key="what_clients_say">What Our Clients Say</h2>
+        <p class="text-lg text-slate-400 text-center max-w-2xl mx-auto mb-16 animate-fade-in-up" style="animation-delay: 1.0s;" data-key="testimonials_description">
+            Hear from satisfied customers who trust us with their technology infrastructure
+        </p>
+        <div class="relative max-w-4xl mx-auto">
+            <div id="testimonial-carousel" class="overflow-hidden">
+                <div class="flex transition-transform duration-500 ease-in-out" id="testimonial-container">
+                    <article class="bg-black/15 p-8 rounded-xl border border-gray-800 hover:bg-black/25 hover:border-gray-600 hover:shadow-[0_0_20px_rgba(209,101,99,0.3)] transition-all duration-300 flex-shrink-0 w-full md:w-1/3 px-4" role="listitem" aria-label="Testimonial from John Davis">
+                        <div class="flex text-yellow-400 mb-4" aria-hidden="true">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                        </div>
+                        <blockquote class="text-slate-300 mb-6" data-key="testimonial_john_davis_quote">"Exceptional service and technical expertise. They transformed our office network infrastructure and provided seamless smart automation solutions."</blockquote>
+                        <footer class="flex items-center" aria-label="Testimonial author">
+                            <div class="w-12 h-12 bg-gray-700 rounded-full flex items-center justify-center mr-4" aria-hidden="true">
+                                <span class="text-white font-bold">JD</span>
+                            </div>
+                            <div>
+                                <span class="text-white font-semibold" aria-label="Author name" data-key="testimonial_john_davis_name">John Davis</span>
+                                <span class="text-slate-400 text-sm" aria-label="Author role" data-key="testimonial_john_davis_role">CEO, TechCorp</span>
+                            </div>
+                        </footer>
+                    </article>
+                    <article class="bg-black/15 p-8 rounded-xl border border-gray-800 hover:bg-black/25 hover:border-gray-600 hover:shadow-[0_0_20px_rgba(209,101,99,0.3)] transition-all duration-300 flex-shrink-0 w-full md:w-1/3 px-4" role="listitem" aria-label="Testimonial from Sarah Miller">
+                        <div class="flex text-yellow-400 mb-4" aria-hidden="true">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                        </div>
+                        <blockquote class="text-slate-300 mb-6" data-key="testimonial_sarah_miller_quote">"Outstanding home cinema installation. The audio-visual quality is incredible and the smart automation works flawlessly."</blockquote>
+                        <footer class="flex items-center" aria-label="Testimonial author">
+                            <div class="w-12 h-12 bg-gray-700 rounded-full flex items-center justify-center mr-4" aria-hidden="true">
+                                <span class="text-white font-bold">SM</span>
+                            </div>
+                            <div>
+                                <span class="text-white font-semibold" aria-label="Author name" data-key="testimonial_sarah_miller_name">Sarah Miller</span>
+                                <span class="text-slate-400 text-sm" aria-label="Author role" data-key="testimonial_sarah_miller_role">Homeowner</span>
+                            </div>
+                        </footer>
+                    </article>
+                    <article class="bg-black/15 p-8 rounded-xl border border-gray-800 hover:bg-black/25 hover:border-gray-600 hover:shadow-[0_0_20px_rgba(209,101,99,0.3)] transition-all duration-300 flex-shrink-0 w-full md:w-1/3 px-4" role="listitem" aria-label="Testimonial from Michael Rodriguez">
+                        <div class="flex text-yellow-400 mb-4" aria-hidden="true">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                        </div>
+                        <blockquote class="text-slate-300 mb-6" data-key="testimonial_michael_rodriguez_quote">"Professional cybersecurity implementation that gave us peace of mind. Their ongoing support is fantastic."</blockquote>
+                        <footer class="flex items-center" aria-label="Testimonial author">
+                            <div class="w-12 h-12 bg-gray-700 rounded-full flex items-center justify-center mr-4" aria-hidden="true">
+                                <span class="text-white font-bold">MR</span>
+                            </div>
+                            <div>
+                                <span class="text-white font-semibold" aria-label="Author name" data-key="testimonial_michael_rodriguez_name">Michael Rodriguez</span>
+                                <span class="text-slate-400 text-sm" aria-label="Author role" data-key="testimonial_michael_rodriguez_role">IT Director, SecureFinance</span>
+                            </div>
+                        </footer>
+                    </article>
+                </div>
+            </div>
+            <button id="prev-testimonial" class="absolute left-0 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/75 text-white p-3 rounded-full shadow-lg z-10 transition-colors hidden md:block" aria-label="Previous testimonial">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                </svg>
+            </button>
+            <button id="next-testimonial" class="absolute right-0 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/75 text-white p-3 rounded-full shadow-lg z-10 transition-colors hidden md:block" aria-label="Next testimonial">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                </svg>
+            </button>
+            <div id="testimonial-dots" class="flex justify-center mt-4 space-x-2"></div>
+        </div>
+    </section>
+
+    <!-- Meet Our Team Section -->
+    <section class="my-24 md:my-32" aria-label="Meet Our Team">
+        <h2 class="text-4xl font-bold text-white text-center mb-4 animate-fade-in-up" style="animation-delay: 0.8s;" data-key="meet_our_experts">Meet Our Experts</h2>
+        <p class="text-lg text-slate-400 text-center max-w-2xl mx-auto mb-16 animate-fade-in-up" style="animation-delay: 1.0s;" data-key="experts_description">
+            Our certified professionals bring decades of combined experience in technology solutions
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8" role="list">
+            <article class="group text-center animate-fade-in-up" style="animation-delay: 1.2s;" role="listitem" aria-label="Michael Johnson, Senior Network Engineer">
+                <div class="w-24 h-24 mx-auto mb-6 rounded-full bg-black/15 border border-gray-700 flex items-center justify-center group-hover:bg-black/35 transition-all duration-300" aria-hidden="true">
+                    <span class="text-2xl font-bold text-white">MJ</span>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-2" data-key="michael_johnson_name">Michael Johnson</h3>
+                <p class="text-sm font-semibold mb-2" style="color: #d16563;" data-key="michael_johnson_role">Senior Network Engineer</p>
+                <p class="text-slate-400 text-sm" data-key="michael_johnson_description">15+ years in enterprise networking and infrastructure design.</p>
+            </article>
+            <article class="group text-center animate-fade-in-up" style="animation-delay: 1.4s;" role="listitem" aria-label="Sarah Evans, Cybersecurity Specialist">
+                <div class="w-24 h-24 mx-auto mb-6 rounded-full bg-black/15 border border-gray-700 flex items-center justify-center group-hover:bg-black/35 transition-all duration-300" aria-hidden="true">
+                    <span class="text-2xl font-bold text-white">SE</span>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-2" data-key="sarah_evans_name">Sarah Evans</h3>
+                <p class="text-sm font-semibold mb-2" style="color: #d16563;" data-key="sarah_evans_role">Cybersecurity Specialist</p>
+                <p class="text-slate-400 text-sm" data-key="sarah_evans_description">Expert in threat detection and enterprise security solutions.</p>
+            </article>
+            <article class="group text-center animate-fade-in-up" style="animation-delay: 1.6s;" role="listitem" aria-label="David Wilson, AV Systems Designer">
+                <div class="w-24 h-24 mx-auto mb-6 rounded-full bg-black/15 border border-gray-700 flex items-center justify-center group-hover:bg-black/35 transition-all duration-300" aria-hidden="true">
+                    <span class="text-2xl font-bold text-white">DW</span>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-2" data-key="david_wilson_name">David Wilson</h3>
+                <p class="text-sm font-semibold mb-2" style="color: #d16563;" data-key="david_wilson_role">AV Systems Designer</p>
+                <p class="text-slate-400 text-sm" data-key="david_wilson_description">Specialist in home cinema and commercial audio-visual systems.</p>
+            </article>
+            <article class="group text-center animate-fade-in-up" style="animation-delay: 1.8s;" role="listitem" aria-label="Lisa Thompson, Smart Home Automation Lead">
+                <div class="w-24 h-24 mx-auto mb-6 rounded-full bg-black/15 border border-gray-700 flex items-center justify-center group-hover:bg-black/35 transition-all duration-300" aria-hidden="true">
+                    <span class="text-2xl font-bold text-white">LT</span>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-2" data-key="lisa_thompson_name">Lisa Thompson</h3>
+                <p class="text-sm font-semibold mb-2" style="color: #d16563;" data-key="lisa_thompson_role">Smart Home Automation Lead</p>
+                <p class="text-slate-400 text-sm" data-key="lisa_thompson_description">Pioneer in intelligent building systems and IoT integration.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- Recent Projects Section -->
+    <section class="my-24 md:my-32" aria-label="Recent Projects">
+        <h2 class="text-4xl font-bold text-white text-center mb-4 animate-fade-in-up" style="animation-delay: 0.8s;" data-key="recent_projects">Recent Projects</h2>
+        <p class="text-lg text-slate-400 text-center max-w-2xl mx-auto mb-16 animate-fade-in-up" style="animation-delay: 1.0s;" data-key="recent_projects_description">
+            Showcasing our latest technology implementations and successful installations
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="group bg-black/15 rounded-xl border border-gray-800 hover:bg-black/25 hover:border-gray-600 hover:shadow-[0_0_20px_rgba(209,101,99,0.3)] transition-all duration-300 animate-fade-in-up overflow-hidden">
+                <div class="h-48 bg-black/25 flex items-center justify-center">
+                    <svg class="w-16 h-16 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-white mb-2" data-key="project_corporate_network_title">Corporate Network Overhaul</h3>
+                    <p class="text-slate-400 text-sm mb-4" data-key="project_corporate_network_description">Complete network infrastructure upgrade for a 500-employee financial services company.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-slate-500" data-key="project_corporate_network_tags">Networking • Security</span>
+                        <span class="text-xs font-semibold" style="color: #d16563;" data-key="view_details">View Details</span>
+                    </div>
+                </div>
+            </div>
+            <div class="group bg-black/15 rounded-xl border border-gray-800 hover:bg-black/25 hover:border-gray-600 hover:shadow-[0_0_20px_rgba(209,101,99,0.3)] transition-all duration-300 animate-fade-in-up overflow-hidden" style="animation-delay: 0.2s;">
+                <div class="h-48 bg-black/25 flex items-center justify-center">
+                    <svg class="w-16 h-16 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4V2a1 1 0 011-1h8a1 1 0 011 1v2m-9 0h10m-10 0H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2h-2M7 4h10M9 9h6m-6 4h6m-6 4h4"></path></svg>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-white mb-2" data-key="project_home_cinema_title">Luxury Home Cinema</h3>
+                    <p class="text-slate-400 text-sm mb-4" data-key="project_home_cinema_description">Premium 12-seat home theater with 4K projection and Dolby Atmos surround sound.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-slate-500" data-key="project_home_cinema_tags">Home Cinema • Automation</span>
+                        <span class="text-xs font-semibold" style="color: #d16563;" data-key="view_details_2">View Details</span>
+                    </div>
+                </div>
+            </div>
+            <div class="group bg-black/15 rounded-xl border border-gray-800 hover:bg-black/25 hover:border-gray-600 hover:shadow-[0_0_20px_rgba(209,101,99,0.3)] transition-all duration-300 animate-fade-in-up overflow-hidden" style="animation-delay: 0.4s;">
+                <div class="h-48 bg-black/25 flex items-center justify-center">
+                    <svg class="w-16 h-16 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-white mb-2" data-key="project_enterprise_security_title">Enterprise Security System</h3>
+                    <p class="text-slate-400 text-sm mb-4" data-key="project_enterprise_security_description">Multi-layered cybersecurity implementation for healthcare organization with 1000+ users.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-slate-500" data-key="project_enterprise_security_tags">Cyber Security • Monitoring</span>
+                        <span class="text-xs font-semibold" style="color: #d16563;" data-key="view_details_3">View Details</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="my-24 md:my-32" aria-label="Frequently Asked Questions">
+        <h2 class="text-4xl font-bold text-white text-center mb-4 animate-fade-in-up" style="animation-delay: 0.8s;" data-key="faq_title">Frequently Asked Questions</h2>
+        <p class="text-lg text-slate-400 text-center max-w-2xl mx-auto mb-16 animate-fade-in-up" style="animation-delay: 1.0s;" data-key="faq_description">
+            Get answers to common questions about our services and processes
+        </p>
+        <div class="space-y-6 max-w-4xl mx-auto">
+            <div class="group bg-black/15 border border-gray-800 rounded-xl hover:bg-black/25 hover:border-gray-600 transition-all duration-300">
+                <button class="w-full text-left p-6 flex justify-between items-center focus:outline-none" aria-expanded="false" aria-controls="faq-content-1">
+                    <h3 class="text-xl font-bold text-white mb-0" data-key="faq_q1">What types of projects do you handle?</h3>
+                    <svg class="w-6 h-6 text-slate-400 transform transition-transform duration-300 group-[.active]:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div id="faq-content-1" class="px-6 pb-6 hidden" aria-hidden="true">
+                    <p class="text-slate-400" data-key="faq_a1">We specialize in networking infrastructure, cybersecurity implementations, home cinema installations, and smart automation systems for both residential and commercial clients.</p>
+                </div>
+            </div>
+            <div class="group bg-black/15 border border-gray-800 rounded-xl hover:bg-black/25 hover:border-gray-600 transition-all duration-300">
+                <button class="w-full text-left p-6 flex justify-between items-center focus:outline-none" aria-expanded="false" aria-controls="faq-content-2">
+                    <h3 class="text-xl font-bold text-white mb-0" data-key="faq_q2">How long does a typical installation take?</h3>
+                    <svg class="w-6 h-6 text-slate-400 transform transition-transform duration-300 group-[.active]:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div id="faq-content-2" class="px-6 pb-6 hidden" aria-hidden="true">
+                    <p class="text-slate-400" data-key="faq_a2">Project timelines vary based on scope and complexity. Simple installations may take 1-2 days, while comprehensive enterprise solutions can take several weeks. We provide detailed timelines during consultation.</p>
+                </div>
+            </div>
+            <div class="group bg-black/15 border border-gray-800 rounded-xl hover:bg-black/25 hover:border-gray-600 transition-all duration-300">
+                <button class="w-full text-left p-6 flex justify-between items-center focus:outline-none" aria-expanded="false" aria-controls="faq-content-3">
+                    <h3 class="text-xl font-bold text-white mb-0" data-key="faq_q3">Do you provide ongoing support?</h3>
+                    <svg class="w-6 h-6 text-slate-400 transform transition-transform duration-300 group-[.active]:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div id="faq-content-3" class="px-6 pb-6 hidden" aria-hidden="true">
+                    <p class="text-slate-400" data-key="faq_a3">Yes, we offer 24/7 monitoring and support services. All installations come with comprehensive warranties, and we provide regular maintenance to ensure optimal performance.</p>
+                </div>
+            </div>
+            <div class="group bg-black/15 border border-gray-800 rounded-xl hover:bg-black/25 hover:border-gray-600 transition-all duration-300">
+                <button class="w-full text-left p-6 flex justify-between items-center focus:outline-none" aria-expanded="false" aria-controls="faq-content-4">
+                    <h3 class="text-xl font-bold text-white mb-0" data-key="faq_q4">What is your service area?</h3>
+                    <svg class="w-6 h-6 text-slate-400 transform transition-transform duration-300 group-[.active]:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div id="faq-content-4" class="px-6 pb-6 hidden" aria-hidden="true">
+                    <p class="text-slate-400" data-key="faq_a4">We primarily serve London, UK and surrounding areas. For larger enterprise projects, we can extend our services to other regions. Contact us to discuss your specific location requirements.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="my-24 md:my-32" aria-label="Contact">
+        <div class="bg-black/15 border border-gray-800 rounded-2xl p-12 relative">
+            <h2 class="text-4xl font-bold text-white text-center mb-4 animate-fade-in-up" style="animation-delay: 0.8s;" data-key="get_started_today">Get Started Today</h2>
+            <p class="text-lg text-slate-400 text-center max-w-2xl mx-auto mb-12 animate-fade-in-up" style="animation-delay: 1.0s;" data-key="contact_description">
+                Ready to transform your technology infrastructure? Contact us for a free consultation and quote.
+            </p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="animate-fade-in-up">
+                    <form class="space-y-6" action="#" method="post" aria-label="Contact form" id="contact-form">
+                        {% csrf_token %}
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="first_name" class="block text-sm font-medium text-slate-300 mb-2" data-key="first_name_label">First Name</label>
+                                <input id="first_name" name="first_name" type="text" class="w-full px-4 py-3 bg-black/25 border border-gray-700 rounded-lg text-white placeholder-slate-400 focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all" placeholder="John" required aria-required="true">
+                            </div>
+                            <div>
+                                <label for="last_name" class="block text-sm font-medium text-slate-300 mb-2" data-key="last_name_label">Last Name</label>
+                                <input id="last_name" name="last_name" type="text" class="w-full px-4 py-3 bg-black/25 border border-gray-700 rounded-lg text-white placeholder-slate-400 focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all" placeholder="Doe" required aria-required="true">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-slate-300 mb-2" data-key="email_label">Email</label>
+                            <input id="email" name="email" type="email" class="w-full px-4 py-3 bg-black/25 border border-gray-700 rounded-lg text-white placeholder-slate-400 focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all" placeholder="john@example.com" required aria-required="true">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-slate-300 mb-2" data-key="phone_label">Phone</label>
+                            <input id="phone" name="phone" type="tel" class="w-full px-4 py-3 bg-black/25 border border-gray-700 rounded-lg text-white placeholder-slate-400 focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all" placeholder="+1 (555) 123-4567">
+                        </div>
+                        <div class="relative z-10">
+                            <label for="project_type" class="block text-sm font-medium text-slate-300 mb-2" data-key="project_type_label">Project Type</label>
+                            <select id="project_type" name="project_type" class="w-full px-4 py-3 bg-black/50 border border-gray-700 rounded-lg text-white focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all pointer-events-auto" required aria-required="true">
+                                <option value="" data-key="select_service_option">Select a service</option>
+                                <option value="Networking" data-key="networking_option">Networking</option>
+                                <option value="Cyber Security" data-key="cyber_security_option">Cyber Security</option>
+                                <option value="Home Cinema" data-key="home_cinema_option">Home Cinema</option>
+                                <option value="Smart Automation" data-key="smart_automation_option">Smart Automation</option>
+                                <option value="Multiple Services" data-key="multiple_services_option">Multiple Services</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-slate-300 mb-2" data-key="message_label">Message</label>
+                            <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 bg-black/25 border border-gray-700 rounded-lg text-white placeholder-slate-400 focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all" placeholder="Tell us about your project requirements..." data-key="message_placeholder"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-4 px-8 rounded-lg transition-all duration-300 transform hover:scale-105" style="background-color: #d16563;" id="contact-submit-button" data-key="send_message_button">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+                <div class="animate-fade-in-up" style="animation-delay: 1.4s;">
+                    <div class="space-y-8">
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-6" data-key="contact_information_title">Contact Information</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 bg-black/25 rounded-lg flex items-center justify-center mr-4">
+                                        <svg class="w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-white font-semibold" data-key="phone_contact_label">Phone</p>
+                                        <p class="text-slate-400" data-key="phone_contact_value">+1 (555) 123-4567</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 bg-black/25 rounded-lg flex items-center justify-center mr-4">
+                                        <svg class="w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-white font-semibold" data-key="email_contact_label">Email</p>
+                                        <p class="text-slate-400" data-key="email_contact_value">contact@yourcompany.com</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 bg-black/25 rounded-lg flex items-center justify-center mr-4">
+                                        <svg class="w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-white font-semibold" data-key="location_contact_label">Location</p>
+                                        <p class="text-slate-400" data-key="location_contact_value">London, UK & Surrounding Areas</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-white mb-4" data-key="business_hours_title">Business Hours</h4>
+                            <div class="space-y-2 text-slate-400">
+                                <div class="flex justify-between">
+                                    <span data-key="monday_friday">Monday - Friday</span>
+                                    <span data-key="monday_friday_hours">9:00 AM - 6:00 PM</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span data-key="saturday">Saturday</span>
+                                    <span data-key="saturday_hours">10:00 AM - 4:00 PM</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span data-key="sunday">Sunday</span>
+                                    <span data-key="sunday_hours">Emergency Support Only</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<script>
+    // Testimonial Carousel Logic
+    const testimonialContainer = document.getElementById('testimonial-container');
+    const prevButton = document.getElementById('prev-testimonial');
+    const nextButton = document.getElementById('next-testimonial');
+    const testimonialDots = document.getElementById('testimonial-dots');
+    const testimonials = testimonialContainer ? Array.from(testimonialContainer.children) : [];
+    let currentIndex = 0;
+    let itemsPerPage = 1; // Default for mobile
+    
+    // Adjust items per page based on screen size
+    function updateItemsPerPage() {
+        if (window.innerWidth >= 768) { // md breakpoint
+            itemsPerPage = 3;
+        } else {
+            itemsPerPage = 1;
+        }
+        showTestimonials(currentIndex);
+        renderDots();
+    }
+
+    function showTestimonials(index) {
+        if (!testimonialContainer) return;
+        const totalItems = testimonials.length;
+        const maxIndex = Math.ceil(totalItems / itemsPerPage) - 1;
+
+        if (index < 0) {
+            currentIndex = maxIndex;
+        } else if (index > maxIndex) {
+            currentIndex = 0;
+        } else {
+            currentIndex = index;
+        }
+
+        const offset = -currentIndex * (100 / itemsPerPage);
+        testimonialContainer.style.transform = `translateX(${offset}%)`;
+        updateDots();
+    }
+
+    function renderDots() {
+        if (!testimonialDots) return;
+        testimonialDots.innerHTML = '';
+        const totalDots = Math.ceil(testimonials.length / itemsPerPage);
+        for (let i = 0; i < totalDots; i++) {
+            const dot = document.createElement('button');
+            dot.classList.add('w-3', 'h-3', 'rounded-full', 'bg-gray-700', 'hover:bg-gray-500', 'transition-colors');
+            dot.addEventListener('click', () => showTestimonials(i));
+            testimonialDots.appendChild(dot);
+        }
+        updateDots();
+    }
+
+    function updateDots() {
+        if (!testimonialDots) return;
+        Array.from(testimonialDots.children).forEach((dot, idx) => {
+            if (idx === currentIndex) {
+                dot.classList.add('bg-red-500', 'hover:bg-red-500'); // Accent color
+                dot.classList.remove('bg-gray-700', 'hover:bg-gray-500');
+            } else {
+                dot.classList.add('bg-gray-700', 'hover:bg-gray-500');
+                dot.classList.remove('bg-red-500', 'hover:bg-red-500');
+            }
+        });
+    }
+
+    if (prevButton) {
+        prevButton.addEventListener('click', () => showTestimonials(currentIndex - 1));
+    }
+    if (nextButton) {
+        nextButton.addEventListener('click', () => showTestimonials(currentIndex + 1));
+    }
+
+    // Initial setup and resize listener for carousel
+    window.addEventListener('resize', updateItemsPerPage);
+    document.addEventListener('DOMContentLoaded', () => {
+        updateItemsPerPage();
+        showTestimonials(currentIndex);
+    });
+
+    // FAQ Accordion Logic
+    document.querySelectorAll('.space-y-6 > .group button').forEach(button => { // Targeting direct children of space-y-6 with group class
+        button.addEventListener('click', () => {
+            const faqGroup = button.closest('.group');
+            const content = button.nextElementSibling; // The div containing the answer
+
+            if (faqGroup.classList.contains('active')) {
+                faqGroup.classList.remove('active');
+                content.classList.add('hidden');
+                button.setAttribute('aria-expanded', 'false');
+                content.setAttribute('aria-hidden', 'true');
+            } else {
+                // Close all other open FAQ items
+                document.querySelectorAll('.space-y-6 > .group.active').forEach(openGroup => { // Targeting direct children
+                    openGroup.classList.remove('active');
+                    openGroup.querySelector('[aria-expanded="true"]').setAttribute('aria-expanded', 'false');
+                    openGroup.querySelector('[aria-hidden="false"]').classList.add('hidden');
+                    openGroup.querySelector('[aria-hidden="false"]').setAttribute('aria-hidden', 'true');
+                });
+
+                faqGroup.classList.add('active');
+                content.classList.remove('hidden');
+                button.setAttribute('aria-expanded', 'true');
+                content.setAttribute('aria-hidden', 'false');
+            }
+        });
+    });
+
+    // Contact Form Submission Feedback
+    const contactForm = document.getElementById('contact-form');
+    const submitButton = document.getElementById('contact-submit-button');
+
+    if (contactForm && submitButton) {
+        contactForm.addEventListener('submit', async function(e) {
+            e.preventDefault(); // Prevent default form submission
+
+            submitButton.disabled = true;
+            const originalText = submitButton.innerHTML;
+            submitButton.innerHTML = `
+                <span class="flex items-center justify-center">
+                    <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    Sending...
+                </span>
+            `;
+
+            // Simulate form submission (replace with actual fetch to your backend)
+            await new Promise(resolve => setTimeout(resolve, 2000));
+
+            submitButton.innerHTML = 'Message Sent!';
+            submitButton.style.backgroundColor = '#10B981'; // Green for success
+            
+            setTimeout(() => {
+                submitButton.innerHTML = originalText;
+                submitButton.style.backgroundColor = '#d16563'; // Reset to original color
+                submitButton.disabled = false;
+                contactForm.reset(); // Clear the form
+            }, 3000);
+        });
+    }
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Charm Technology",
+  "url": "https://www.charmtechnology.com",
+  "logo": "{% static 'images/company-logo.png' %}",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+1-555-123-4567",
+    "contactType": "Customer Service",
+    "areaServed": "London, UK"
+  },
+  "sameAs": [
+    "https://www.facebook.com/charmtechnology",
+    "https://twitter.com/charmtechnology",
+    "https://www.linkedin.com/company/charmtechnology"
+  ],
+  "description": "Charm Technology provides bespoke networking, cybersecurity, home cinema, and smart automation solutions for businesses and homes in London, UK.",
+  "service": [
+    {
+      "@type": "Service",
+      "name": "Networking",
+      "description": "High-speed, reliable network infrastructure."
+    },
+    {
+      "@type": "Service",
+      "name": "Cyber Security",
+      "description": "Protecting your digital assets with cutting-edge protocols."
+    },
+    {
+      "@type": "Service",
+      "name": "Home Cinema",
+      "description": "Bespoke audio-visual solutions for cinematic experiences."
+    },
+    {
+      "@type": "Service",
+      "name": "Smart Automation",
+      "description": "Intelligent building systems and IoT integration."
+    },
+    {
+      "@type": "Service",
+      "name": "Annual Maintenance",
+      "description": "Comprehensive yearly service packages to keep your systems running perfectly."
+    }
+  ]
+}
+</script>
+{% endblock content %}

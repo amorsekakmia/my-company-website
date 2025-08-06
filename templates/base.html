@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charm Technology</title>
+    <meta name="description" content="Charm Technology provides bespoke networking, cybersecurity, home cinema, and smart automation solutions for businesses and homes in London, UK.">
+    <!-- Tailwind CSS is loaded via CDN for simplicity. For production, consider purging unused CSS and self-hosting for better performance. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Link to external stylesheet -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="antialiased">
+
+    <div id="particles-js"></div>
+
+    <main class="relative z-10 min-h-screen flex flex-col">
+        <!-- Header/Navigation - Now static -->
+        <header id="main-header" class="max-w-7xl w-full mx-auto px-4 py-6 flex justify-between items-center animate-fade-in-up" aria-label="Main Navigation">
+            <a href="{% url 'home' %}">
+                <img src="{% static 'images/company-logo.png' %}" alt="Charm Technology Logo" class="h-20 w-auto logo-img">
+            </a>
+            <nav class="hidden md:flex items-center gap-8" aria-label="Primary">
+                <div class="relative group pointer-events-auto">
+                    <button type="button" aria-haspopup="true" aria-expanded="false" aria-controls="services-menu" class="text-slate-300 hover:text-white transition-colors focus:outline-none flex items-center gap-1 nav-link" tabindex="0">
+                        <span data-key="services">Services</span>
+                        <svg class="w-4 h-4 text-slate-400 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div id="services-menu" class="absolute left-0 mt-2 w-48 bg-slate-900/95 border border-slate-800 rounded-lg shadow-lg backdrop-blur-sm z-50 transition-all duration-200 hidden group-hover:flex flex-col" role="menu" aria-label="Services">
+                        <a href="#networking" class="block px-4 py-2 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors" role="menuitem" data-key="networking">Networking</a>
+                        <a href="#cybersecurity" class="block px-4 py-2 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors" role="menuitem" data-key="cyber_security">Cyber Security</a>
+                        <a href="#homecinema" class="block px-4 py-2 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors" role="menuitem" data-key="home_cinema">Home Cinema</a>
+                        <a href="#automation" class="block px-4 py-2 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors" role="menuitem" data-key="smart_automation">Smart Automation</a>
+                        <a href="{% url 'annual_maintenance' %}" class="block px-4 py-2 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors" role="menuitem" data-key="annual_maintenance">Annual Maintenance</a>
+                    </div>
+                </div>
+                <a href="#products" class="text-slate-300 hover:text-white transition-colors nav-link" aria-label="Products" data-key="products">Products</a>
+                <a href="#projects" class="text-slate-300 hover:text-white transition-colors nav-link" aria-label="Projects" data-key="projects">Projects</a>
+                <a href="#contact" class="text-slate-300 hover:text-white transition-colors nav-link" aria-label="Contact Us" data-key="contact_us">Contact Us</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                <!-- Notification Bell -->
+                <button id="notification-toggle" class="relative p-2 rounded-full bg-slate-800/50 hover:bg-slate-700/50 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-red-500 icon-button" aria-label="Notifications">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.003 2.003 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                    </svg>
+                    <span id="notification-count" class="notification-badge hidden">3</span> <!-- Example count -->
+                </button>
+                <!-- Search Icon -->
+                <button id="search-toggle" class="p-2 rounded-full bg-slate-800/50 hover:bg-slate-700/50 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-red-500 icon-button" aria-label="Search">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </button>
+                <button id="lang-toggle" class="p-2 rounded-full bg-slate-800/50 hover:bg-slate-700/50 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-red-500 icon-button" aria-label="Toggle language">
+                    <span id="current-lang-text" class="text-white font-semibold">EN</span>
+                </button>
+                <button id="theme-toggle" class="p-2 rounded-full bg-slate-800/50 hover:bg-slate-700/50 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-red-500 icon-button" aria-label="Toggle theme">
+                    <svg id="moon-icon" class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                    <svg id="sun-icon" class="w-6 h-6 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h1M4 12H3m15.364 6.364l-.707.707M6.343 6.343l-.707-.707m12.728 0l-.707-.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                </button>
+                {% if user.is_authenticated %}
+                    <!-- Simple User Profile Dropdown -->
+                    <div class="relative" id="userDropdown">
+                        <button class="w-10 h-10 bg-gradient-to-r from-red-500 to-red-600 rounded-full flex items-center justify-center hover:from-red-600 hover:to-red-700 transition-all duration-200 user-avatar" onclick="toggleDropdown()" aria-haspopup="true" aria-expanded="false" aria-controls="dropdownMenu" tabindex="0">
+                            <span class="text-white font-bold text-sm">{{ user.username|slice:":1"|upper }}</span>
+                        </button>
+                        <!-- Clean Dropdown Menu -->
+                        <div class="absolute right-0 mt-2 w-48 bg-slate-800/95 backdrop-blur-sm rounded-lg shadow-xl border border-slate-700 hidden z-50" id="dropdownMenu" role="menu" aria-label="User Menu">
+                            <div class="p-3 border-b border-slate-700">
+                                <p class="text-slate-200 font-medium">{{ user.username }}</p>
+                                <p class="text-slate-400 text-xs">Premium User</p>
+                            </div>
+                            <div class="py-1">
+                                <a href="/dashboard/" class="flex items-center gap-3 px-3 py-2 text-slate-300 hover:bg-slate-700 hover:text-slate-200 transition-colors" role="menuitem">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                                    </svg>
+                                    Dashboard
+                                </a>
+                                <a href="/annual-maintenance/" class="flex items-center gap-3 px-3 py-2 text-slate-300 hover:bg-slate-700 hover:text-slate-200 transition-colors" role="menuitem">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                    </svg>
+                                    Maintenance
+                                </a>
+                                <div class="border-t border-slate-700 my-1"></div>
+                                <form method="post" action="/accounts/logout/" class="m-0">
+                                    {% csrf_token %}
+                                    <button type="submit" class="w-full flex items-center gap-3 px-3 py-2 text-red-400 hover:bg-red-900/20 hover:text-red-300 transition-colors text-left" role="menuitem">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                                        </svg>
+                                        Logout
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="text-slate-300 hover:text-white transition-colors" aria-label="Login" data-key="login">Login</a>
+                        <a href="{% url 'signup' %}" class="shine-button bg-white text-black font-bold py-2 px-5 rounded-full hover:bg-slate-200 transition-all duration-300 transform hover:scale-105" aria-label="Sign Up" data-key="signup">
+                            Sign Up
+                        </a>
+                    {% endif %}
+                    <!-- Hamburger Menu for Mobile -->
+                    <button id="mobile-menu-toggle" class="md:hidden p-2 rounded-full bg-slate-800/50 hover:bg-slate-700/50 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-red-500 icon-button" aria-label="Open mobile menu">
+                        <svg id="hamburger-icon" class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                        <svg id="close-icon" class="w-6 h-6 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu-overlay" class="mobile-menu hidden">
+            <div class="flex flex-col items-center space-y-8 text-xl">
+                <a href="#services" class="text-white hover:text-red-500 transition-colors" data-key="services" onclick="closeMobileMenu()">Services</a>
+                <a href="#products" class="text-white hover:text-red-500 transition-colors" data-key="products" onclick="closeMobileMenu()">Products</a>
+                <a href="#projects" class="text-white hover:text-red-500 transition-colors" data-key="projects" onclick="closeMobileMenu()">Projects</a>
+                <a href="#contact" class="text-white hover:text-red-500 transition-colors" data-key="contact_us" onclick="closeMobileMenu()">Contact Us</a>
+                {% if user.is_authenticated %}
+                    <a href="/dashboard/" class="text-white hover:text-red-500 transition-colors" onclick="closeMobileMenu()">Dashboard</a>
+                    <a href="/annual-maintenance/" class="text-white hover:text-red-500 transition-colors" onclick="closeMobileMenu()">Maintenance</a>
+                    <form method="post" action="/accounts/logout/" class="m-0">
+                        {% csrf_token %}
+                        <button type="submit" class="text-red-400 hover:text-red-300 transition-colors text-left" onclick="closeMobileMenu()">Logout</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="text-white hover:text-red-500 transition-colors" data-key="login" onclick="closeMobileMenu()">Login</a>
+                    <a href="{% url 'signup' %}" class="shine-button bg-white text-black font-bold py-2 px-5 rounded-full hover:bg-slate-200 transition-all duration-300 transform hover:scale-105" data-key="signup" onclick="closeMobileMenu()">Sign Up</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Notification Modal (Simple Example) -->
+        <div id="notification-modal" class="notification-modal hidden">
+            <h3 class="text-xl font-bold text-white" data-key="notifications_title">Notifications</h3>
+            <div class="space-y-3 text-slate-300 text-sm">
+                <p data-key="notification_1">New system update available!</p>
+                <p data-key="notification_2">Your network scan completed successfully.</p>
+                <p data-key="notification_3">You have a new message from support.</p>
+            </div>
+            <button id="close-notification-modal" class="mt-4 bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg transition-colors" data-key="close_button">Close</button>
+        </div>
+
+        <!-- Floating Live Chat Button -->
+        <button id="floating-chat-button" aria-label="Open Live Chat">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+            </svg>
+        </button>
+
+        <!-- Live Chat Modal -->
+        <div id="live-chat-modal" class="live-chat-modal hidden">
+            <h3 class="text-xl font-bold text-white mb-4" data-key="live_chat_title">Live Chat Support</h3>
+            <div class="chat-messages" id="chat-messages">
+                <!-- Chat messages will appear here -->
+                <p class="chat-message-agent">Welcome to Charm Technology support! How can I help you today?</p>
+            </div>
+            <div class="chat-input-container">
+                <input type="text" id="chat-input" class="chat-input" placeholder="Type your message..." data-key="chat_placeholder">
+                <button id="chat-send-button" class="chat-send-button" data-key="send_button">Send</button>
+            </div>
+            <button id="close-live-chat-modal" class="mt-2 bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 px-4 rounded-lg transition-colors" data-key="close_chat">Close Chat</button>
+        </div>
+
+
+        <div class="flex-grow flex flex-col items-center justify-center">
+            {% block content %}
+            <!-- The content from other templates will be inserted here -->
+            {% endblock content %}
+        </div>
+
+        <!-- Footer -->
+        <footer class="w-full border-t border-slate-800 mt-16" aria-label="Footer">
+            <div class="max-w-7xl mx-auto px-4 py-8 flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+                <div class="mb-4 md:mb-0">
+                    <p class="text-slate-400" data-key="copyright">&copy; 2025 Charm Technology. All Rights Reserved.</p>
+                </div>
+                <div class="flex gap-6">
+                    <a href="#" class="text-slate-400 hover:text-white" aria-label="Services" data-key="services_footer">Services</a>
+                    <a href="#" class="text-slate-400 hover:text-white" aria-label="Projects" data-key="projects_footer">Projects</a>
+                    <a href="#" class="text-slate-400 hover:text-white" aria-label="Contact" data-key="contact_footer">Contact</a>
+                </div>
+            </div>
+        </footer>
+    </main>
+    
+    <!-- Stripe.js -->
+    <script src="https://js.stripe.com/v3/"></script>
+    
+    <!-- Link to external JavaScript file -->
+    <script src="{% static 'js/script.js' %}"></script>
+
+</body>
+</html>

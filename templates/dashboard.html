@@ -1,0 +1,559 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Dashboard Layout with Sidebar -->
+<div class="flex min-h-screen">
+    <!-- Sidebar -->
+    <div class="w-64 border-r border-gray-800/30 flex flex-col backdrop-blur-md" style="background-color: rgba(0, 0, 0, 0.01);">
+        <!-- User Profile Section -->
+        <div class="p-6 border-b border-gray-800/30">
+            <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 bg-gradient-to-r rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, #d16563, #c55553);">
+                    <span class="text-white font-bold text-lg">{{ user.username|slice:":1"|upper }}</span>
+                </div>
+                <div>
+                    <h3 class="text-white font-semibold">{{ user.username }}</h3>
+                    <p class="text-gray-400 text-sm">Premium User</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="flex-1 p-4">
+            <ul class="space-y-2">
+                <li>
+                    <a href="#dashboard" class="flex items-center space-x-3 p-3 rounded-lg border border-gray-800/50 transition-all duration-300" style="background-color: rgba(209, 101, 99, 0.1); color: #d16563; border-color: rgba(209, 101, 99, 0.3);">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                        </svg>
+                        <span class="font-medium">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#systems" class="flex items-center space-x-3 p-3 rounded-lg text-gray-300 transition-all duration-300 backdrop-blur-sm" onmouseover="this.style.backgroundColor='rgba(0, 0, 0, 0.3)'; this.style.color='white';" onmouseout="this.style.backgroundColor='transparent'; this.style.color='rgb(209 213 219)';">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+                        </svg>
+                        <span>My Systems</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#monitoring" class="flex items-center space-x-3 p-3 rounded-lg text-gray-300 transition-all duration-300 backdrop-blur-sm" onmouseover="this.style.backgroundColor='rgba(0, 0, 0, 0.3)'; this.style.color='white';" onmouseout="this.style.backgroundColor='transparent'; this.style.color='rgb(209 213 219)';">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                        <span>Monitoring</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#automation" class="flex items-center space-x-3 p-3 rounded-lg text-gray-300 transition-all duration-300 backdrop-blur-sm" onmouseover="this.style.backgroundColor='rgba(0, 0, 0, 0.3)'; this.style.color='white';" onmouseout="this.style.backgroundColor='transparent'; this.style.color='rgb(209 213 219)';">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        <span>Automation</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/annual-maintenance/" class="flex items-center space-x-3 p-3 rounded-lg text-gray-300 transition-all duration-300 backdrop-blur-sm" onmouseover="this.style.backgroundColor='rgba(0, 0, 0, 0.3)'; this.style.color='white';" onmouseout="this.style.backgroundColor='transparent'; this.style.color='rgb(209 213 219)';">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                        <span>Maintenance Plans</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#support" class="flex items-center space-x-3 p-3 rounded-lg text-gray-300 transition-all duration-300 backdrop-blur-sm" onmouseover="this.style.backgroundColor='rgba(0, 0, 0, 0.3)'; this.style.color='white';" onmouseout="this.style.backgroundColor='transparent'; this.style.color='rgb(209 213 219)';">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192L5.636 18.364M12 2.25a9.75 9.75 0 109.75 9.75A9.749 9.749 0 0012 2.25z"/>
+                        </svg>
+                        <span>Support</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Logout Button -->
+        <div class="p-4 border-t border-gray-800/30">
+            <form method="post" action="/accounts/logout/" class="m-0">
+                {% csrf_token %}
+                <button type="submit" class="w-full flex items-center space-x-3 p-3 rounded-lg transition-all duration-300 backdrop-blur-sm" style="color: #d16563;" onmouseover="this.style.backgroundColor='rgba(209, 101, 99, 0.1)'" onmouseout="this.style.backgroundColor='transparent'">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                    </svg>
+                    <span>Logout</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 p-8 overflow-auto">
+        <!-- Header -->
+        <div class="mb-8">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold text-white mb-2">Welcome back, {{ user.username }}!</h1>
+                    <p class="text-gray-400">Here's what's happening with your smart systems today.</p>
+                </div>
+                <!-- Real-time Clock & Weather -->
+                <div class="border border-gray-800/30 rounded-xl p-4 backdrop-blur-md" style="background-color: rgba(0, 0, 0, 0.01);">
+                    <div class="text-right">
+                        <div id="current-time" class="text-2xl font-bold text-white mb-1"></div>
+                        <div class="flex items-center gap-2 text-gray-300">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                            </svg>
+                            <span>22°C · Clear Sky</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="border border-gray-800/30 rounded-xl p-6 backdrop-blur-md hover:scale-105 transition-all duration-300" style="background-color: rgba(0, 0, 0, 0.01);" onmouseover="this.style.borderColor='rgba(209, 101, 99, 0.5)'" onmouseout="this.style.borderColor='rgba(75, 85, 99, 0.3)'">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-300 text-sm">Total Systems</p>
+                        <div class="flex items-center gap-2">
+                            <p class="text-2xl font-bold text-white" id="total-systems">8</p>
+                            <span class="text-green-400 text-xs bg-green-500/20 px-2 py-1 rounded-full">+2 this week</span>
+                        </div>
+                    </div>
+                    <div class="w-12 h-12 rounded-lg flex items-center justify-center animate-pulse" style="background-color: rgba(209, 101, 99, 0.2);">
+                        <svg class="w-6 h-6" style="color: #d16563;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="mt-3 h-1 bg-gray-800/50 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-red-500 to-red-400 rounded-full animate-pulse" style="width: 85%;"></div>
+                </div>
+            </div>
+            <div class="border border-gray-800/30 rounded-xl p-6 backdrop-blur-md hover:scale-105 transition-all duration-300" style="background-color: rgba(0, 0, 0, 0.01);" onmouseover="this.style.borderColor='rgba(34, 197, 94, 0.5)'" onmouseout="this.style.borderColor='rgba(75, 85, 99, 0.3)'">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-300 text-sm">Online</p>
+                        <div class="flex items-center gap-2">
+                            <p class="text-2xl font-bold text-green-400" id="online-systems">7</p>
+                            <span class="text-green-400 text-xs bg-green-500/20 px-2 py-1 rounded-full">98.7% uptime</span>
+                        </div>
+                    </div>
+                    <div class="w-12 h-12 bg-green-500/20 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-green-400 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="mt-3 h-1 bg-gray-800/50 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-green-500 to-green-400 rounded-full" style="width: 87.5%;"></div>
+                </div>
+            </div>
+            <div class="border border-gray-800/30 rounded-xl p-6 backdrop-blur-md hover:scale-105 transition-all duration-300" style="background-color: rgba(0, 0, 0, 0.01);" onmouseover="this.style.borderColor='rgba(234, 179, 8, 0.5)'" onmouseout="this.style.borderColor='rgba(75, 85, 99, 0.3)'">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-300 text-sm">Alerts</p>
+                        <div class="flex items-center gap-2">
+                            <p class="text-2xl font-bold text-yellow-400" id="alert-count">2</p>
+                            <span class="text-yellow-400 text-xs bg-yellow-500/20 px-2 py-1 rounded-full">Non-critical</span>
+                        </div>
+                    </div>
+                    <div class="w-12 h-12 bg-yellow-500/20 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-yellow-400 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.82 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="mt-3 h-1 bg-gray-800/50 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-yellow-500 to-yellow-400 rounded-full" style="width: 25%;"></div>
+                </div>
+            </div>
+            <div class="border border-gray-800/30 rounded-xl p-6 backdrop-blur-md hover:scale-105 transition-all duration-300" style="background-color: rgba(0, 0, 0, 0.01);" onmouseover="this.style.borderColor='rgba(209, 101, 99, 0.5)'" onmouseout="this.style.borderColor='rgba(75, 85, 99, 0.3)'">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-300 text-sm">Energy Usage</p>
+                        <div class="flex items-center gap-2">
+                            <p class="text-2xl font-bold" style="color: #d16563;" id="energy-usage">1.2kW</p>
+                            <span class="text-green-400 text-xs bg-green-500/20 px-2 py-1 rounded-full">-15% today</span>
+                        </div>
+                    </div>
+                    <div class="w-12 h-12 rounded-lg flex items-center justify-center" style="background-color: rgba(209, 101, 99, 0.2);">
+                        <svg class="w-6 h-6 animate-pulse" style="color: #d16563;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="mt-3 h-1 bg-gray-800/50 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-red-500 to-red-400 rounded-full animate-pulse" style="width: 60%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Systems Overview -->
+            <div class="lg:col-span-2">
+                <div class="border border-gray-800/30 rounded-xl p-6 mb-8 backdrop-blur-md" style="background-color: rgba(0, 0, 0, 0.01);">
+                    <h2 class="text-xl font-bold text-white mb-6">System Status</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="group p-4 rounded-lg border border-gray-700/30 transition-all cursor-pointer backdrop-blur-sm" style="background-color: rgba(0, 0, 0, 0.01); transition: border-color 0.3s ease;" onmouseover="this.style.borderColor='rgba(209, 101, 99, 0.5)'" onmouseout="this.style.borderColor='rgba(75, 85, 99, 0.3)'">
+                            <div class="flex items-center justify-between mb-3">
+                                <img src="{% static 'images/control4-logo.svg' %}" alt="Control4" class="h-8">
+                                <span class="flex items-center gap-2 text-green-400">
+                                    <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                                    <span class="text-sm font-medium">Online</span>
+                                </span>
+                            </div>
+                            <h3 class="text-white font-semibold">Control4 System</h3>
+                            <p class="text-gray-400 text-sm">Smart Home Automation</p>
+                        </div>
+                        <div class="group p-4 rounded-lg border border-gray-700/50 transition-all cursor-pointer backdrop-blur-sm" style="background-color: rgba(0, 0, 0, 0.05); transition: border-color 0.3s ease;" onmouseover="this.style.borderColor='rgba(209, 101, 99, 0.5)'" onmouseout="this.style.borderColor='rgba(75, 85, 99, 0.5)'">
+                            <div class="flex items-center justify-between mb-3">
+                                <img src="{% static 'images/ubiquiti-logo.png' %}" alt="Ubiquiti" class="h-8">
+                                <span class="flex items-center gap-2 text-green-400">
+                                    <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                                    <span class="text-sm font-medium">Stable</span>
+                                </span>
+                            </div>
+                            <h3 class="text-white font-semibold">Network Infrastructure</h3>
+                            <p class="text-gray-400 text-sm">Ubiquiti UniFi</p>
+                        </div>
+                        <div class="group p-4 rounded-lg border border-gray-700/50 transition-all cursor-pointer backdrop-blur-sm" style="background-color: rgba(0, 0, 0, 0.05); transition: border-color 0.3s ease;" onmouseover="this.style.borderColor='rgba(209, 101, 99, 0.5)'" onmouseout="this.style.borderColor='rgba(75, 85, 99, 0.5)'">
+                            <div class="flex items-center justify-between mb-3">
+                                <img src="{% static 'images/cisco-logo.png' %}" alt="Cisco" class="h-8">
+                                <span class="flex items-center gap-2 text-yellow-400">
+                                    <div class="w-2 h-2 bg-yellow-500 rounded-full animate-pulse"></div>
+                                    <span class="text-sm font-medium">Warning</span>
+                                </span>
+                            </div>
+                            <h3 class="text-white font-semibold">Security System</h3>
+                            <p class="text-gray-400 text-sm">Cisco Meraki</p>
+                        </div>
+                        <div class="group p-4 rounded-lg border border-gray-700/50 transition-all cursor-pointer backdrop-blur-sm" style="background-color: rgba(0, 0, 0, 0.05); transition: border-color 0.3s ease;" onmouseover="this.style.borderColor='rgba(209, 101, 99, 0.5)'" onmouseout="this.style.borderColor='rgba(75, 85, 99, 0.5)'">
+                            <div class="flex items-center justify-between mb-3">
+                                <img src="{% static 'images/knx-logo.svg' %}" alt="KNX" class="h-8">
+                                <span class="flex items-center gap-2 text-green-400">
+                                    <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                                    <span class="text-sm font-medium">Online</span>
+                                </span>
+                            </div>
+                            <h3 class="text-white font-semibold">Building Control</h3>
+                            <p class="text-gray-400 text-sm">KNX System</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="border border-gray-800/30 rounded-xl p-6 backdrop-blur-md" style="background-color: rgba(0, 0, 0, 0.01);">
+                    <h2 class="text-xl font-bold text-white mb-6">Recent Activity</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 p-4 rounded-lg border border-gray-700/30 backdrop-blur-sm" style="background-color: rgba(0, 0, 0, 0.01);">
+                            <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background-color: rgba(209, 101, 99, 0.2);">
+                                <svg class="w-5 h-5" style="color: #d16563;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-white font-medium">Motion detected at Front Door</p>
+                                <p class="text-gray-400 text-sm">Security Camera Alert • 2 minutes ago</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 rounded-lg border border-gray-700/30 backdrop-blur-sm" style="background-color: rgba(0, 0, 0, 0.01);">
+                            <div class="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-white font-medium">Network security scan completed</p>
+                                <p class="text-gray-400 text-sm">All devices secure • 1 hour ago</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 rounded-lg border border-gray-700/30 backdrop-blur-sm" style="background-color: rgba(0, 0, 0, 0.01);">
+                            <div class="w-10 h-10 bg-yellow-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.82 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-white font-medium">System maintenance reminder</p>
+                                <p class="text-gray-400 text-sm">Annual service due next week • 3 hours ago</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Sidebar -->
+            <div class="space-y-6">
+                <!-- Quick Actions -->
+                <div class="border border-gray-800/30 rounded-xl p-6 backdrop-blur-md" style="background-color: rgba(0, 0, 0, 0.01);">
+                    <h3 class="text-lg font-bold text-white mb-4">Quick Actions</h3>
+                    <div class="space-y-3">
+                        <button class="w-full font-medium py-3 px-4 rounded-lg transition-all text-white hover:scale-105 shadow-lg" style="background: linear-gradient(135deg, #d16563, #c55553);" onmouseover="this.style.background='linear-gradient(135deg, #c55553, #b74543)'; this.style.boxShadow='0 20px 25px -5px rgba(209, 101, 99, 0.4)'" onmouseout="this.style.background='linear-gradient(135deg, #d16563, #c55553)'; this.style.boxShadow='0 10px 15px -3px rgba(0, 0, 0, 0.1)'">
+                            Schedule Maintenance
+                        </button>
+                        <button class="w-full text-white font-medium py-3 px-4 rounded-lg transition-all backdrop-blur-sm hover:scale-105" style="background-color: rgba(0, 0, 0, 0.01);" onmouseover="this.style.backgroundColor='rgba(59, 130, 246, 0.1)'; this.style.borderColor='rgba(59, 130, 246, 0.5)'" onmouseout="this.style.backgroundColor='rgba(0, 0, 0, 0.01)'; this.style.borderColor='transparent'">
+                            Create Support Ticket
+                        </button>
+                        <button class="w-full text-white font-medium py-3 px-4 rounded-lg transition-all backdrop-blur-sm hover:scale-105" style="background-color: rgba(0, 0, 0, 0.01);" onmouseover="this.style.backgroundColor='rgba(16, 185, 129, 0.1)'; this.style.borderColor='rgba(16, 185, 129, 0.5)'" onmouseout="this.style.backgroundColor='rgba(0, 0, 0, 0.01)'; this.style.borderColor='transparent'">
+                            View System Logs
+                        </button>
+                    </div>
+                </div>
+
+                <!-- System Health Chart -->
+                <div class="border border-gray-800/30 rounded-xl p-6 backdrop-blur-md" style="background-color: rgba(0, 0, 0, 0.01);">
+                    <h3 class="text-lg font-bold text-white mb-4">System Performance</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-300">CPU Usage</span>
+                                <span class="text-white">68%</span>
+                            </div>
+                            <div class="h-2 bg-gray-800/50 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-blue-500 to-blue-400 rounded-full animate-pulse" style="width: 68%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-300">Memory</span>
+                                <span class="text-white">45%</span>
+                            </div>
+                            <div class="h-2 bg-gray-800/50 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-green-500 to-green-400 rounded-full" style="width: 45%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-300">Network</span>
+                                <span class="text-white">92%</span>
+                            </div>
+                            <div class="h-2 bg-gray-800/50 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-purple-500 to-purple-400 rounded-full animate-pulse" style="width: 92%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Support & Resources -->
+                <div class="border border-gray-800/30 rounded-xl p-6 backdrop-blur-md" style="background-color: rgba(0, 0, 0, 0.01);">
+                    <h3 class="text-lg font-bold text-white mb-4">Support & Resources</h3>
+                    <div class="space-y-3">
+                        <a href="#" class="flex items-center gap-3 text-gray-300 hover:text-white transition-colors p-2 rounded-lg hover:bg-gray-800/20">
+                            <span>User Documentation</span>
+                        </a>
+                        <a href="#" class="flex items-center gap-3 text-gray-300 hover:text-white transition-colors p-2 rounded-lg hover:bg-gray-800/20">
+                            <span>Live Chat Support</span>
+                            <span class="ml-auto w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                        </a>
+                        <a href="#" class="flex items-center gap-3 text-gray-300 hover:text-white transition-colors p-2 rounded-lg hover:bg-gray-800/20">
+                            <span>Emergency Contact</span>
+                        </a>
+                        <a href="#" class="flex items-center gap-3 text-gray-300 hover:text-white transition-colors p-2 rounded-lg hover:bg-gray-800/20">
+                            <span>Training Videos</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Account Status -->
+                <div class="border border-gray-800/30 rounded-xl p-6 backdrop-blur-md" style="background-color: rgba(0, 0, 0, 0.01);">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-8 h-8 bg-gradient-to-r from-green-500 to-green-400 rounded-full flex items-center justify-center">
+                            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Account Status</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center p-2 rounded-lg hover:bg-gray-800/20 transition-colors">
+                            <span class="text-gray-300">Plan</span>
+                            <span class="text-white font-medium bg-gradient-to-r from-purple-500 to-purple-400 px-3 py-1 rounded-full text-sm">Premium</span>
+                        </div>
+                        <div class="flex justify-between items-center p-2 rounded-lg hover:bg-gray-800/20 transition-colors">
+                            <span class="text-gray-300">Next Service</span>
+                            <span class="text-white font-medium">Jan 15, 2025</span>
+                        </div>
+                        <div class="flex justify-between items-center p-2 rounded-lg hover:bg-gray-800/20 transition-colors">
+                            <span class="text-gray-300">Response Time</span>
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                                <span class="text-green-400 font-medium">2-4 hours</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center p-2 rounded-lg hover:bg-gray-800/20 transition-colors">
+                            <span class="text-gray-300">Priority Level</span>
+                            <span class="text-orange-400 font-medium">VIP</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Enhanced JavaScript with amazing features -->
+<script>
+// Real-time clock
+function updateClock() {
+    const now = new Date();
+    const timeString = now.toLocaleTimeString('en-US', { 
+        hour12: false, 
+        hour: '2-digit', 
+        minute: '2-digit'
+    });
+    const clockElement = document.getElementById('current-time');
+    if (clockElement) {
+        clockElement.textContent = timeString;
+    }
+}
+
+// Animated counters for stats
+function animateCounter(elementId, targetValue, duration = 2000) {
+    const element = document.getElementById(elementId);
+    if (!element) return;
+    
+    const startValue = 0;
+    const increment = targetValue / (duration / 50);
+    let currentValue = startValue;
+    
+    const timer = setInterval(() => {
+        currentValue += increment;
+        if (currentValue >= targetValue) {
+            element.textContent = targetValue;
+            clearInterval(timer);
+        } else {
+            element.textContent = Math.floor(currentValue);
+        }
+    }, 50);
+}
+
+// System health monitoring simulation
+function updateSystemHealth() {
+    const systems = [
+        { id: 'total-systems', value: 8 },
+        { id: 'online-systems', value: 7 },
+        { id: 'alert-count', value: Math.floor(Math.random() * 5) },
+    ];
+    
+    systems.forEach(system => {
+        const element = document.getElementById(system.id);
+        if (element) {
+            element.textContent = system.value;
+        }
+    });
+}
+
+// Floating notification system
+function showNotification(message, type = 'info') {
+    const notification = document.createElement('div');
+    notification.className = `fixed top-4 right-4 p-4 rounded-lg backdrop-blur-md border border-gray-800/30 text-white transform translate-x-full transition-all duration-500 z-50`;
+    
+    const colors = {
+        success: 'bg-green-500/20 border-green-500/50',
+        warning: 'bg-yellow-500/20 border-yellow-500/50',
+        error: 'bg-red-500/20 border-red-500/50',
+        info: 'bg-blue-500/20 border-blue-500/50'
+    };
+    
+    notification.className += ` ${colors[type]}`;
+    notification.innerHTML = `
+        <div class="flex items-center gap-3">
+            <div class="w-2 h-2 bg-current rounded-full animate-pulse"></div>
+            <span>${message}</span>
+        </div>
+    `;
+    
+    document.body.appendChild(notification);
+    
+    // Animate in
+    setTimeout(() => {
+        notification.style.transform = 'translateX(0)';
+    }, 100);
+    
+    // Auto remove
+    setTimeout(() => {
+        notification.style.transform = 'translateX(full)';
+        setTimeout(() => {
+            if (notification.parentNode) {
+                notification.parentNode.removeChild(notification);
+            }
+        }, 500);
+    }, 3000);
+}
+
+// Enhanced dashboard interactions
+document.addEventListener('DOMContentLoaded', function() {
+    // Start the clock
+    updateClock();
+    setInterval(updateClock, 1000);
+    
+    // Animate counters on load
+    setTimeout(() => {
+        animateCounter('total-systems', 8);
+        animateCounter('online-systems', 7);
+        animateCounter('alert-count', 2);
+    }, 500);
+    
+    // System health updates every 30 seconds
+    setInterval(updateSystemHealth, 30000);
+    
+    // Add sparkle effect on hover for cards
+    const cards = document.querySelectorAll('.hover\\:scale-105');
+    cards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            // Add sparkle animation
+            const sparkles = document.createElement('div');
+            sparkles.className = 'absolute inset-0 pointer-events-none';
+            sparkles.innerHTML = `
+                <div class="absolute top-2 right-2 w-1 h-1 bg-white rounded-full animate-ping"></div>
+                <div class="absolute bottom-2 left-2 w-1 h-1 bg-white rounded-full animate-ping" style="animation-delay: 0.5s"></div>
+                <div class="absolute top-1/2 left-1/2 w-1 h-1 bg-white rounded-full animate-ping" style="animation-delay: 1s"></div>
+            `;
+            this.style.position = 'relative';
+            this.appendChild(sparkles);
+            
+            setTimeout(() => {
+                if (sparkles.parentNode) {
+                    sparkles.parentNode.removeChild(sparkles);
+                }
+            }, 2000);
+        });
+    });
+    
+    // System status notifications
+    const systemCards = document.querySelectorAll('.group');
+    systemCards.forEach(card => {
+        card.addEventListener('click', function() {
+            const systemName = this.querySelector('h3').textContent;
+            showNotification(`Viewing details for ${systemName}`, 'info');
+        });
+    });
+    
+    // Welcome notification
+    setTimeout(() => {
+        showNotification('🚀 Dashboard loaded successfully!', 'success');
+    }, 1000);
+    
+    // Random system updates
+    setInterval(() => {
+        const messages = [
+            'System backup completed',
+            'Network scan finished',
+            'Energy optimization active',
+            'Security update available'
+        ];
+        const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+        showNotification(randomMessage, 'info');
+    }, 45000);
+});
+</script>
+
+<!-- Review: Interactive and modern dashboard. See comments above for suggestions. -->
+
+{% endblock content %}
