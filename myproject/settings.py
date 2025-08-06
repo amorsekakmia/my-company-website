@@ -43,7 +43,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'pages', # Add this line
-    # 'payments', # Add payments app - temporarily commented out
+    'payments', # Add payments app
 
 ]
 

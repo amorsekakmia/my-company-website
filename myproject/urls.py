@@ -9,8 +9,8 @@ urlpatterns = [
     # hand it off to the 'pages.urls' file to see if it finds a match there."
     path('', include('pages.urls')),
 
-    # Payment app URLs - temporarily commented out
-    # path('payments/', include('payments.urls')),
+    # Payment app URLs
+    path('payments/', include('payments.urls')),
 
     # This is a powerful shortcut. It automatically activates all of Django's
     # built-in authentication URLs under the '/accounts/' path.
